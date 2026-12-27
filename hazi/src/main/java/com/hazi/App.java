@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 
 /**
  * JavaFX App
@@ -17,22 +18,32 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        scene = new Scene(loadFXML("/layout/view/Informe"), 640, 480);
         stage.setScene(scene);
         stage.show();
     }
 
-    static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
+    public static void setRoot(String fxmlPath) throws IOException {
+        scene.setRoot(loadFXML(fxmlPath));
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+    private static Parent loadFXML(String fxmlPath) throws IOException {
+        // Asegura que empiece por "/" (ruta absoluta desde resources)
+        String path = fxmlPath.startsWith("/") ? fxmlPath : "/" + fxmlPath;
+        if (!path.endsWith(".fxml")) {
+            path += ".fxml";
+        }
+
+        URL resource = App.class.getResource(path);
+        if (resource == null) {
+            throw new IOException("No se encontró el FXML en: " + path);
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(resource);
         return fxmlLoader.load();
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }

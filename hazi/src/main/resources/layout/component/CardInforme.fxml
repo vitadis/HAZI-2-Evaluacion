@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER"
+      maxWidth="420.0"
+      minWidth="280.0"
+      spacing="16.0"
+      stylesheets="@../css/styles.css"
+      xmlns="http://javafx.com/javafx/27.0.1.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.component.CardInforme">
+
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <children>
+        <VBox alignment="CENTER" spacing="8.0">
+            <children>
+                <ImageView fx:id="imgIcono" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" />
+                <Label fx:id="lblTitulo" text="Generar informe" />
+                <Label fx:id="lblSubtitulo" text="Selecciona el rango de fechas, la especialidad y el formato" wrapText="true" />
+            </children>
+        </VBox>
+
+        <HBox spacing="12.0" VBox.vgrow="NEVER">
+            <children>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Desde" />
+                        <DatePicker fx:id="dpDesde" maxWidth="1.7976931348623157E308" promptText="Fecha inicio" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Hasta" />
+                        <DatePicker fx:id="dpHasta" maxWidth="1.7976931348623157E308" promptText="Fecha fin" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <VBox fx:id="boxEspecialidad" maxWidth="1.7976931348623157E308" spacing="4.0">
+            <children>
+                <Label text="Especialidad" />
+                <ComboBox fx:id="cbEspecialidad" maxWidth="1.7976931348623157E308" promptText="Selecciona una especialidad" />
+            </children>
+        </VBox>
+
+        <VBox maxWidth="1.7976931348623157E308" spacing="4.0">
+            <children>
+                <Label text="Formato de salida" />
+                <ComboBox fx:id="cbFormato" maxWidth="1.7976931348623157E308" promptText="Selecciona un formato">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Excel" />
+                            <String fx:value="PDF" />
+                            <String fx:value="Word" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </children>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS" />
+
+        <Button fx:id="btnGenerar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGenerarInforme" text="Generar informe" />
+    </children>
+</VBox>
