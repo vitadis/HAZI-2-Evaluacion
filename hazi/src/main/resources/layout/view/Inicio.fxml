@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="1.7976931348623157E308"
+            maxWidth="1.7976931348623157E308"
+            prefHeight="600.0"
+            prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/27.0.1.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.view.InicioView">
+
+    <top>
+        <Label maxWidth="1.7976931348623157E308" text="Inicio" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="12.0" left="24.0" right="24.0" top="20.0" />
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" BorderPane.alignment="CENTER">
+            <content>
+                <FlowPane fx:id="contenedorPaneles"
+                          alignment="TOP_CENTER"
+                          hgap="20.0"
+                          vgap="20.0">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="8.0" />
+                    </padding>
+                    <children>
+                        <VBox fx:id="cardProximasCitas" minWidth="260.0" spacing="6.0">
+                            <children>
+                                <Label text="Próximas citas" />
+                                <ListView fx:id="ListaProximasCitas" prefHeight="220.0" />
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="cardResumenPacientes" minWidth="260.0" spacing="6.0">
+                            <children>
+                                <Label text="Resumen de tus pacientes" />
+                                <ListView fx:id="ListListaResumenDeTusPacientes" prefHeight="220.0" />
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="cardCitasPendientes" minWidth="260.0" spacing="6.0">
+                            <children>
+                                <Label text="Tus citas pendientes" />
+                                <ListView fx:id="ListasTusCitasPendientes" prefHeight="220.0" />
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="cardNotificaciones" minWidth="260.0" spacing="6.0">
+                            <children>
+                                <Label text="Notificaciones" />
+                                <ListView fx:id="ListasNotificaciones" prefHeight="220.0" />
+                            </children>
+                        </VBox>
+                    </children>
+                </FlowPane>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

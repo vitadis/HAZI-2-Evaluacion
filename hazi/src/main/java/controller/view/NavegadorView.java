@@ -26,6 +26,7 @@ public class NavegadorView implements Initializable {
     private static final Map<String, String> VISTAS = new LinkedHashMap<>();
 
     static {
+        VISTAS.put("Inicio", "/layout/view/Inicio.fxml");
         VISTAS.put("Paciente", "/layout/view/Paciente.fxml");
         VISTAS.put("Informe", "/layout/view/Informe.fxml");
     }
@@ -36,7 +37,7 @@ public class NavegadorView implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // Por defecto (mientras conectas el login), carga ambos módulos para probar
-        setPermisos(List.of("Paciente", "Informe"));
+        setPermisos(List.of("Inicio","Paciente", "Informe"));
     }
 
     /**
