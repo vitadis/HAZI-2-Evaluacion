@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox maxWidth="1.7976931348623157E308"
-      spacing="10.0"
+      spacing="8.0"
       stylesheets="@../css/styles.css"
       xmlns="http://javafx.com/javafx/27.0.1.1"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -23,13 +23,13 @@
 
         <HBox spacing="8.0">
             <children>
-                <VBox spacing="3.0" prefWidth="70.0">
+                <VBox prefWidth="65.0" spacing="2.0">
                     <children>
                         <Label text="ID" />
                         <TextField fx:id="txtId" promptText="Auto" />
                     </children>
                 </VBox>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label text="DNI" />
                         <TextField fx:id="txtDni" promptText="12345678A" />
@@ -40,13 +40,13 @@
 
         <HBox spacing="8.0">
             <children>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label text="Nombre" />
                         <TextField fx:id="txtNombre" promptText="Nombre" />
                     </children>
                 </VBox>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label text="Apellido" />
                         <TextField fx:id="txtApellido" promptText="Apellido" />
@@ -57,13 +57,13 @@
 
         <HBox spacing="8.0">
             <children>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label text="Nº Sanidad" />
                         <TextField fx:id="txtNumSanidad" promptText="Tarjeta sanitaria" />
                     </children>
                 </VBox>
-                <VBox spacing="3.0" prefWidth="105.0">
+                <VBox prefWidth="100.0" spacing="2.0">
                     <children>
                         <Label text="Sexo" />
                         <ComboBox fx:id="cbSexo" maxWidth="1.7976931348623157E308" promptText="Sexo">
@@ -82,13 +82,13 @@
 
         <HBox spacing="8.0">
             <children>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label text="Fecha nacimiento" />
                         <DatePicker fx:id="dpFechaNacimiento" maxWidth="1.7976931348623157E308" promptText="Fecha" />
                     </children>
                 </VBox>
-                <VBox spacing="3.0" prefWidth="95.0">
+                <VBox prefWidth="90.0" spacing="2.0">
                     <children>
                         <Label text="Grupo sangre" />
                         <ComboBox fx:id="cbGrupoSangre" maxWidth="1.7976931348623157E308" promptText="Grupo">
@@ -112,13 +112,13 @@
 
         <HBox spacing="8.0">
             <children>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label text="Teléfono" />
                         <TextField fx:id="txtTelefono" promptText="600000000" />
                     </children>
                 </VBox>
-                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                     <children>
                         <Label text="Email" />
                         <TextField fx:id="txtEmail" promptText="correo@ejemplo.com" />
@@ -127,19 +127,26 @@
             </children>
         </HBox>
 
-        <VBox spacing="3.0">
+        <VBox spacing="2.0">
             <children>
                 <Label text="Dirección" />
                 <TextField fx:id="txtDireccion" promptText="Calle, número, ciudad" />
             </children>
         </VBox>
 
-        <VBox spacing="3.0">
+        <VBox spacing="2.0">
             <children>
                 <Label text="Alergias" />
                 <TextArea fx:id="txtAlergias" prefRowCount="2" promptText="Alergias conocidas..." wrapText="true" />
             </children>
         </VBox>
+
+        <!-- Nuevo botón dentro del componente -->
+        <Button fx:id="btnVerHistorial"
+                maxWidth="1.7976931348623157E308"
+                mnemonicParsing="false"
+                onAction="#onVerHistorial"
+                text="Ver historial médico" />
 
         <HBox fx:id="boxAcciones" spacing="8.0">
             <children>

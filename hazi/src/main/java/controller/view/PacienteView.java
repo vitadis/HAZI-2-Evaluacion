@@ -5,9 +5,12 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -17,6 +20,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import model.Paciente;
@@ -53,6 +57,7 @@ public class PacienteView implements Initializable {
     private VBox boxSeguimientos;
 
     private final ObservableList<Paciente> listaPacientes = FXCollections.observableArrayList();
+    private FilteredList<Paciente> listaFiltrada;
     private FichaPaciente fichaController;
     private Paciente pacienteSeleccionado;
     private int siguienteId = 1;
@@ -62,8 +67,42 @@ public class PacienteView implements Initializable {
         configurarTabla();
         cargarComponenteFicha();
         cargarDatosPrueba();
-        tblPacientes.setItems(listaPacientes);
+        configurarFiltro();
         btnEditarFicha.setDisable(true);
+    }
+
+    private void configurarFiltro() {
+        listaFiltrada = new FilteredList<>(listaPacientes, p -> true);
+
+        SortedList<Paciente> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tblPacientes.comparatorProperty());
+
+        tblPacientes.setItems(listaOrdenada);
+    }
+
+    @FXML
+    private void onBuscarKeyTyped(KeyEvent event) {
+        Platform.runLater(this::aplicarFiltro);
+    }
+
+    private void aplicarFiltro() {
+        String texto = txtBuscar.getText() != null
+                ? txtBuscar.getText().trim().toLowerCase()
+                : "";
+
+        listaFiltrada.setPredicate(paciente -> {
+            if (texto.isEmpty()) {
+                return true;
+            }
+
+            String nombreCompleto = (paciente.getNombre() + " " + paciente.getApellido()).toLowerCase();
+            String dni = paciente.getDni() != null ? paciente.getDni().toLowerCase() : "";
+            String telefono = paciente.getTelefono() != null ? paciente.getTelefono().toLowerCase() : "";
+
+            return nombreCompleto.contains(texto)
+                    || dni.contains(texto)
+                    || telefono.contains(texto);
+        });
     }
 
     private void cargarDatosPrueba() {
@@ -201,6 +240,10 @@ public class PacienteView implements Initializable {
                 fichaController.setDatos(pacienteSeleccionado);
                 fichaController.setModo(FichaPaciente.Modo.VISUALIZAR);
                 actualizarVisibilidadPaneles(pacienteSeleccionado != null);
+            });
+
+            fichaController.setOnVerHistorial(paciente -> {
+                System.out.println("Abrir historial médico de: " + paciente.getNombre() + " " + paciente.getApellido());
             });
 
             contenedorFicha.getChildren().setAll(fichaNode);
