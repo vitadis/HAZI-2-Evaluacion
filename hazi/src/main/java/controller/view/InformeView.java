@@ -11,7 +11,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.layout.FlowPane;
 
-public class Informe implements Initializable {
+public class InformeView implements Initializable {
 
     public enum Rol {
         DOCTOR, // Solo ve la card GENERAL
@@ -21,7 +21,7 @@ public class Informe implements Initializable {
     @FXML
     private FlowPane contenedorCards;
 
-    private Rol rol = Rol.DOCTOR;
+    private Rol rol = Rol.JEFE;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {

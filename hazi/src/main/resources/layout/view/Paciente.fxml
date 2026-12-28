@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="1.7976931348623157E308"
+            maxWidth="1.7976931348623157E308"
+            prefHeight="650.0"
+            prefWidth="1050.0"
+            stylesheets="@../css/styles.css"
+            xmlns="http://javafx.com/javafx/27.0.1.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.view.PacienteView">
+
+    <padding>
+        <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+    </padding>
+
+    <top>
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="16.0" />
+            </BorderPane.margin>
+            <children>
+                <Label fx:id="lblTitulo" text="Pacientes" />
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <TextField fx:id="txtBuscar"
+                                   prefWidth="260.0"
+                                   promptText="Buscar por nombre, DNI o teléfono"
+                                   HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="cbFiltroEstado"
+                                  prefWidth="160.0"
+                                  promptText="Filtrar estado" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnNuevoPaciente"
+                                mnemonicParsing="false"
+                                onAction="#onNuevoPaciente"
+                                text="Nuevo paciente" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblPacientes" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
+                <TableColumn fx:id="colDni" prefWidth="100.0" text="DNI" />
+                <TableColumn fx:id="colNombreCompleto" prefWidth="180.0" text="Nombre completo" />
+                <TableColumn fx:id="colFechaNacimiento" prefWidth="130.0" text="Fecha nacimiento" />
+                <TableColumn fx:id="colTelefono" prefWidth="110.0" text="Teléfono" />
+                <TableColumn fx:id="colAlergias" prefWidth="90.0" text="Alergias" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox prefWidth="340.0" spacing="16.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets left="20.0" />
+            </BorderPane.margin>
+            <children>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="16.0">
+                            <padding>
+                                <Insets bottom="12.0" left="4.0" right="12.0" top="4.0" />
+                            </padding>
+                            <children>
+                                <!-- Aquí se inyecta dinámicamente el componente FichaPaciente.fxml -->
+                                <StackPane fx:id="contenedorFicha" />
+
+                                <!-- Sección Seguimientos (texto plano temporal) -->
+                                <VBox fx:id="boxSeguimientos" spacing="6.0">
+                                    <children>
+                                        <Label text="Seguimientos" />
+                                        <VBox fx:id="listaSeguimientos" spacing="4.0">
+                                            <children>
+                                                <Label text="• 12/12/2026 - Revisión general (Sin incidencias)" wrapText="true" />
+                                                <Label text="• 20/12/2026 - Control de analítica y tensión" wrapText="true" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <Button fx:id="btnEditarFicha"
+                        maxWidth="1.7976931348623157E308"
+                        mnemonicParsing="false"
+                        onAction="#onEditarFicha"
+                        text="Editar ficha" />
+            </children>
+        </VBox>
+    </right>
+
+</BorderPane>
